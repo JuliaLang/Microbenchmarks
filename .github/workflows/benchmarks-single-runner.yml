@@ -35,7 +35,7 @@ env:
   NUMBA_NUM_THREADS: 1
   DOTNET_NOLOGO: 1
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
-  LANGUAGES: c csharp fortran go java javascript julia lua numba octave python r rust scala swift
+  LANGUAGES: c csharp fortran go java javascript julia lua numba octave python r rust scala swift v
   PASSES: 3
 
 jobs:
@@ -137,6 +137,11 @@ jobs:
       - name: "Set up Rust"
         uses: dtolnay/rust-toolchain@stable
 
+      - name: "Set up V"
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+        with:
+          version: 3937500f7bc4abea4366b3b7608c4ecf332444cb
+
       # -----------------------------------------------------------------------
       # 2. Download dependencies and compile everything
       # -----------------------------------------------------------------------
@@ -166,6 +171,9 @@ jobs:
 
       - name: "Build Swift"
         run: cd swift && swift build -c release -Xlinker -lopenblas
+
+      - name: "Build V"
+        run: cd v && v -prod -o perf perf.v
 
       - name: "Capture versions and CPU"
         run: |

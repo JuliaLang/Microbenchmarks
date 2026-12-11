@@ -40,6 +40,7 @@ Times are normalized relative to C.
 * [Rust](rust/src/main.rs)
 * [Scala](scala/src/main/scala/perf.scala)
 * [Swift](swift/Sources/perf/main.swift)
+* [V](v/perf.v)
 
 Mathematica and Matlab benchmarks are available but not run in CI.
 

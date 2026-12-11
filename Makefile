@@ -132,8 +132,13 @@ benchmarks/csharp.csv: csharp/perf.cs csharp/perf.csproj
 	dotnet build -c Release
 	@for t in $(ITERATIONS); do dotnet run -c Release --no-build; done >../$@
 
-LANGUAGES = c csharp fortran go java javascript julia lua mathematica matlab numba octave python r rust scala swift
-GH_ACTION_LANGUAGES = c csharp fortran go java javascript julia lua numba octave python r rust scala swift
+benchmarks/v.csv: v/perf.v
+	cd v
+	v -prod -o perf perf.v
+	@for t in $(ITERATIONS); do ./perf; done >../$@
+
+LANGUAGES = c csharp fortran go java javascript julia lua mathematica matlab numba octave python r rust scala swift v
+GH_ACTION_LANGUAGES = c csharp fortran go java javascript julia lua numba octave python r rust scala swift v
 
 BENCHMARKS = $(foreach lang,$(LANGUAGES),benchmarks/$(lang).csv)
 GH_ACTION_BENCHMARKS = $(foreach lang,$(GH_ACTION_LANGUAGES),benchmarks/$(lang).csv)
