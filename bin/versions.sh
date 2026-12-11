@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # User argument declaring what languages to query:
-DEFAULT_LANGUAGES="c:csharp:fortran:go:java:javascript:julia:lua:mathematica:matlab:octave:python:r:rust:scala"
+DEFAULT_LANGUAGES="c:csharp:fortran:go:java:javascript:julia:lua:mathematica:matlab:octave:python:r:rust:scala:v"
 LANGUAGES=${1:-$DEFAULT_LANGUAGES}
 
 LANGUAGES=":${LANGUAGES}:"
@@ -90,4 +90,9 @@ fi
 if [[ $LANGUAGES == *":swift:"* ]]; then
     echo -n "swift,"
     swift --version 2>&1 | head -1 | sed 's/Swift version //' | cut -f1 -d" "
+fi
+
+if [[ $LANGUAGES == *":v:"* ]]; then
+    echo -n "v,"
+    v --version | cut -f2 -d" "
 fi

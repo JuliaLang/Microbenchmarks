@@ -526,3 +526,36 @@ jobs:
             version.csv
             cpu.csv
 
+  bench-v:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: "Set up OpenBLAS"
+        run: sudo apt-get install -y libopenblas-dev
+      - name: "Set up V"
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+        with:
+          version: 3937500f7bc4abea4366b3b7608c4ecf332444cb
+      - name: "Build"
+        run: cd v && v -prod -o perf perf.v
+      - name: "Run benchmark"
+        run: make benchmarks/v.csv
+      - name: "Capture version"
+        run: bash bin/versions.sh v > version.csv
+      - name: "Record runner CPU"
+        run: |
+          echo "v,$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs)" > cpu.csv
+      - name: "Upload results"
+        uses: actions/upload-artifact@v7
+        with:
+          name: bench-v
+          path: |
+            benchmarks/v.csv
+            version.csv
+            cpu.csv
